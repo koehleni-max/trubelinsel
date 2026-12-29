@@ -1,0 +1,132 @@
+:root{--tinte:#26323f;--stoff:#fffdf8;--stoff2:#e5f1f3;--naht:#cfe2e6;--beere:#c9451f;--beere2:#97310f;--moos:#187573;--senf:#f5b82e;--rot:#d93a3a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#1c8fc0;color:var(--tinte);font:600 16px/1.4 "Nunito","Segoe UI Variable Display","Trebuchet MS","Segoe UI",system-ui,sans-serif;user-select:none}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:4px solid #2b6fd1;outline-offset:3px}
+#sicht{position:fixed;inset:0;overflow:hidden;touch-action:none;cursor:grab}
+#welt{position:absolute;width:1600px;height:900px;transform-origin:0 0}
+#kulisse,#haeuser,#laeufer,#nacht{position:absolute;inset:0}#laeufer{pointer-events:none}
+#nacht{pointer-events:none;background:#1d1b55;mix-blend-mode:multiply;opacity:0;transition:opacity 3s}
+.welle{animation:welle 7s ease-in-out infinite alternate}.welle.b{animation-duration:10s;animation-direction:alternate-reverse}
+@keyframes welle{from{transform:translateX(-30px)}to{transform:translateX(30px)}}
+.ort,.huette{position:absolute;transform:translate(-50%,-100%);background:none;border:0;padding:0;transition:filter .15s}
+.ort{width:150px}.huette{width:128px}.ort svg,.huette svg{display:block;width:100%;overflow:visible}
+.ort:hover,.huette:hover{filter:brightness(1.08) drop-shadow(0 0 8px #fff8)}.ort.zu{filter:grayscale(.9) opacity(.65)}
+.schild{position:absolute;left:50%;bottom:-13px;transform:translateX(-50%) ;white-space:nowrap;background:var(--stoff);border:2px solid var(--naht);border-radius:8px;padding:0 9px;font-size:15px;box-shadow:0 2px 0 #0003}
+.wunsch{position:absolute;right:-6px;top:-26px;width:50px;height:50px;border-radius:50% 50% 50% 8px;background:#fff;border:3px solid var(--beere);display:grid;place-items:center;font-size:25px;animation:wipp 1.6s ease-in-out infinite}
+@keyframes wipp{50%{transform:translateY(-9px) rotate(5deg)}}
+.leer{opacity:.75}.leer .schild{background:#fff8}
+.gast{position:absolute;width:56px;margin:-92px 0 0 -28px;transition:left var(--d,4s) linear,top var(--d,4s) linear}
+.gast .figur{width:100%;display:block}.gast.geht .figur{animation:watschel .5s infinite}@keyframes watschel{25%{transform:rotate(-5deg) translateY(-3px)}75%{transform:rotate(5deg) translateY(-3px)}}
+.gast .blase{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);background:#fff;border-radius:14px;padding:2px 9px;font-size:22px;border:2px solid var(--tinte)}
+.flicken{background:var(--stoff);border:2px solid var(--naht);border-radius:18px;box-shadow:0 0 0 5px var(--stoff),0 6px 0 5px #0000002b}
+#kopf{position:fixed;left:16px;right:16px;top:14px;display:flex;gap:16px;justify-content:space-between;pointer-events:none}
+#kopf>*{pointer-events:auto;padding:5px 15px}#kopf .titel{font-size:20px}#kopf .perlen{font-size:20px;font-variant-numeric:tabular-nums}
+#leiste{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:18px}
+#leiste button{width:82px;height:78px;padding:4px;position:relative;font-size:14px;transition:transform .12s}
+#leiste button:hover{transform:translateY(-6px)}#leiste i{display:block;font:normal 32px/1.2 "Segoe UI Emoji",sans-serif}
+.zahl{position:absolute;right:-9px;top:-11px;min-width:27px;height:27px;border-radius:14px;background:var(--rot);color:#fff;display:grid;place-items:center;font-size:15px}
+#meldungen{position:fixed;left:16px;top:82px;width:min(340px,80vw);display:grid;gap:12px;pointer-events:none;z-index:30}
+#meldungen div{padding:7px 12px;animation:rein .3s}@keyframes rein{from{transform:translateX(-110%)}}
+#blatt{position:fixed;inset:0;z-index:10;background:#2a1c3a99;display:grid;place-items:center;padding:20px}#blatt[hidden],#buehne[hidden]{display:none}
+.karte{width:min(920px,100%);max-height:calc(100vh - 44px);display:flex;flex-direction:column;background:var(--stoff);border-radius:28px;box-shadow:0 12px 0 #0003;padding:8px;animation:auf .22s cubic-bezier(.3,1.6,.6,1)}@keyframes auf{from{transform:scale(.88) rotate(-1deg);opacity:0}}
+.karte>.innen{border:2px solid var(--naht);border-radius:21px;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.karte .band{background:var(--beere);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:8px 10px 8px 20px;gap:10px}
+.band h2{margin:0;font-size:23px}.band button{width:42px;height:42px;border-radius:50%;border:0;background:var(--stoff);color:var(--tinte);font-size:20px}
+.inhalt{padding:18px 20px;overflow:auto;user-select:text}
+.knopf{background:var(--moos);color:#fff;border:0;border-radius:15px;padding:10px 18px;box-shadow:0 5px 0 #115a59,inset 0 0 0 3px var(--moos),inset 0 0 0 4px #ffffff66;transition:transform .08s}.knopf:active{transform:translateY(4px)}
+.knopf.wichtig{background:var(--beere);box-shadow:0 5px 0 var(--beere2),inset 0 0 0 3px var(--beere),inset 0 0 0 4px #ffffff66;font-size:18px}.knopf.hell{background:var(--stoff2);color:var(--tinte);box-shadow:0 5px 0 #b9d0d5}.knopf:disabled{filter:grayscale(1) opacity(.5);cursor:not-allowed}
+.reihe{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.mitte{text-align:center}.mitte .reihe{justify-content:center}
+.gitter{display:grid;grid-template-columns:repeat(auto-fill,minmax(126px,1fr));gap:13px}
+.ding{background:#fff;border:2px solid var(--stoff2);border-radius:18px;padding:9px 6px;text-align:center;position:relative}.ding:hover:not(:disabled){border-color:var(--beere);transform:rotate(-1deg)}.ding:disabled{opacity:.5}
+.ding .bild{font:normal 40px/1.25 "Segoe UI Emoji",sans-serif;display:block;height:54px}.ding .bild .figur{height:54px}.ding small{display:block;font-weight:600;opacity:.8}.ding .merk{position:absolute;left:6px;top:4px;font-size:18px}
+.ding.person .figur{height:104px}.stoffprobe{display:block;width:62px;height:50px;margin:0 auto}
+.editor{display:grid;grid-template-columns:250px 1fr;gap:22px}.vorschau{background:#cfe3d4;border-radius:20px;text-align:center;padding:12px;align-self:start;position:sticky;top:0}.vorschau canvas{width:100%}
+.wahl{display:grid;grid-template-columns:130px 1fr;gap:9px 12px;align-items:center}.wahl input[type=range]{width:100%;accent-color:var(--beere)}
+.schritt{display:flex;align-items:center;gap:10px}.schritt button{width:42px;height:38px;border-radius:12px;border:0;background:var(--stoff2)}
+.farben{display:flex;flex-wrap:wrap;gap:6px}.farben button{width:30px;height:30px;border-radius:50%;border:3px solid #fff8}.farben .an{border-color:var(--tinte)}
+input[type=text]{border:2px solid var(--naht);border-radius:12px;padding:8px 12px;background:#fff;min-width:0;width:100%}
+.zimmer{position:relative;height:clamp(300px,54vh,560px);overflow:hidden;border-radius:18px}.zimmer .boden{position:absolute;inset:auto 0 0;height:96px;background:repeating-linear-gradient(90deg,#b98358 0 78px,#a87449 78px 82px)}
+.zimmer .wer{position:absolute;left:50%;bottom:16px;width:172px;transform:translateX(-50%);background:none;border:0;padding:0}.zimmer .wer .figur{width:100%;display:block;animation:atmen 2.4s ease-in-out infinite;transform-origin:50% 95%}@keyframes atmen{50%{transform:scale(1.02,.975)}}
+.zimmer .wer.hopp .figur{animation:hopp .45s 2}@keyframes hopp{50%{transform:translateY(-34px) scale(.96,1.05)}}
+.zimmer .deko{position:absolute;font:normal 54px/1 "Segoe UI Emoji",sans-serif}.fenster{position:absolute;left:50%;top:22px;width:92px;height:92px;margin-left:120px;border-radius:50%;border:9px solid #8b5b3b;background:linear-gradient(#9fdcea 60%,#4aa3b5 60%)}
+.sagt{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:#fff;border:3px solid var(--tinte);border-radius:20px;padding:9px 16px;max-width:88%;width:max-content;z-index:2;text-align:center}
+.balken{height:17px;border-radius:9px;background:#dbe8ea;overflow:hidden;flex:1;min-width:80px}.balken i{display:block;height:100%;background:var(--senf);border-radius:9px;transition:width .5s}.werte{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:12px 0}.werte label{display:block;font-size:14px}
+.zeile{display:flex;gap:12px;align-items:center;padding:8px 4px;border-bottom:2px solid #dbe8ea}.zeile .figur{width:52px}
+#buehne{position:fixed;inset:0;z-index:20;overflow:hidden;color:#fff;text-align:center}
+#buehne.traum{background:radial-gradient(circle at 50% 40%,#c77fb4,#5b3b8c 55%,#251c50)}#buehne.konzert{background:radial-gradient(ellipse at 50% 100%,#ffb45e,#c14d5f 40%,#3b1f4f 80%)}
+#buehne .text{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);width:min(700px,92vw);color:var(--tinte);padding:14px 20px;font-size:20px}
+#buehne .teil{position:absolute;animation:schweb 5s ease-in-out infinite alternate;font:normal 70px/1 "Segoe UI Emoji",sans-serif}@keyframes schweb{from{transform:translate(-20px,20px) rotate(-14deg)}to{transform:translate(20px,-34px) rotate(16deg)}}
+.saenger{position:absolute;bottom:170px;animation:tanz .48s ease-in-out infinite alternate}@keyframes tanz{from{transform:rotate(-6deg)}to{transform:rotate(6deg) translateY(-14px)}}
+.memory{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;max-width:460px;margin:12px auto}.memory button{aspect-ratio:1;border-radius:17px;border:2px solid #fff8;background:var(--beere);font:normal 40px "Segoe UI Emoji",sans-serif}.memory .offen{background:#fff;border-color:var(--naht)}
+.schatten{font:normal 130px/1.3 "Segoe UI Emoji",sans-serif;filter:brightness(0);transition:filter .4s}.schatten.klar{filter:none}
+@media(max-width:700px){.editor{grid-template-columns:1fr}.vorschau{position:static}.vorschau .figur{width:92px}.wahl{grid-template-columns:104px 1fr}.werte{gap:8px}#kopf .titel{font-size:16px}#blatt{padding:8px}.inhalt{padding:14px 12px}.fenster{margin-left:60px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
+.karte.breit{width:min(1080px,100%);height:min(760px,calc(100vh - 44px))}.breit .innen{flex:1}.breit .inhalt{flex:1;min-height:0;overflow:hidden;padding:14px}
+.breit .editor{height:100%;grid-template-columns:230px minmax(0,1fr);gap:16px}.breit .vorschau{display:grid;gap:9px;align-content:start;background:linear-gradient(#bfeaf7,#d9f3c8);max-height:100%;overflow:auto}
+.edrechts{display:flex;flex-direction:column;min-height:0;min-width:0}.reiter{display:flex;gap:6px;overflow-x:auto;flex:none;padding-bottom:4px}.reiter button{flex:1 0 74px;border:0;border-radius:14px 14px 0 0;background:var(--stoff2);padding:6px 6px;font-size:14px;white-space:nowrap}.reiter i{display:block;font:normal 23px/1.2 "Segoe UI Emoji",sans-serif}.reiter .an{background:var(--beere);color:#fff}
+.edfelder{overflow:auto;flex:1;padding:14px 10px 14px 4px}.feld{margin-bottom:15px}.feld>b{display:block;margin-bottom:6px}.quer{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:center}.wesen{display:grid;grid-template-columns:110px 1fr 130px;gap:12px;align-items:center}.wesen span:first-child{text-align:right}
+.feld input[type=range]{width:100%;accent-color:var(--beere)}.feld input[type=checkbox]{width:20px;height:20px;vertical-align:-4px;accent-color:var(--beere)}
+.teile{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px}.teile button{border:3px solid var(--stoff2);border-radius:16px;background:#f4fafb;padding:3px}.teile .figur{display:block;width:100%;height:80px}.teile.ganz .figur{height:120px}.teile .an{border-color:var(--beere);background:#fdeae4}
+.farben button{width:36px;height:36px;border-color:#0002}.frei{position:relative;width:36px;height:36px;border-radius:50%;background:var(--stoff2);display:grid;place-items:center;cursor:pointer}.frei input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}.frei:focus-within{outline:4px solid #2b6fd1}
+@media(max-width:700px){.karte.breit{height:calc(100vh - 16px)}.breit .editor{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);gap:8px}.breit .vorschau{grid-template-columns:92px 1fr 1fr;grid-auto-rows:min-content;padding:8px;gap:8px}.breit #edBild{grid-row:span 3}.breit #edName{grid-column:2/4}.breit .vorschau .knopf{padding:8px 6px;font-size:14px}.quer{grid-template-columns:112px 1fr}.wesen{grid-template-columns:84px 1fr 108px;font-size:14px}}
+#sicht canvas{display:block}#haeuser,#laeufer{position:absolute;inset:0;pointer-events:none}
+.marke{position:absolute;left:0;top:0;pointer-events:auto;border:3px solid #fff;background:#fffdf8f2;border-radius:99px;padding:3px 13px;white-space:nowrap;box-shadow:0 3px 9px #0003;font-size:14px}.marke:hover{background:#fff;border-color:var(--beere)}.marke.zu{opacity:.85;font-size:14px}.marke.platz{background:var(--moos);color:#fff}.marke i{font:normal 21px "Segoe UI Emoji",sans-serif;margin-right:6px;display:inline-block;animation:wipp 1.6s infinite}
+.blase3d{position:absolute;left:0;top:0;background:#fff;border-radius:18px;padding:3px 10px;font-size:25px;box-shadow:0 3px 9px #0003}
+.hausblatt{width:min(1060px,100%)}.zimmer canvas{width:100%;height:100%;display:block;object-fit:cover;object-position:50% 100%}.zimmer .wer{width:150px;height:78%}
+.figur{object-fit:contain;max-width:100%}.ding.person .figur{margin:0 auto;display:block}#edBild{cursor:grab;display:block}.vorschau small{text-align:center}
+@media(max-width:700px){.vorschau small{display:none}#edBild{height:140px;object-fit:contain}}
+[hidden]{display:none!important}
+#steuer{position:fixed;inset:0;pointer-events:none;z-index:5}#steuer>*{pointer-events:auto}
+#modus{position:absolute;right:16px;top:84px;border:3px solid #fff;border-radius:99px;background:var(--moos);color:#fff;padding:8px 18px;box-shadow:0 4px 0 #0003}
+#aktion{position:absolute;left:50%;bottom:128px;transform:translateX(-50%);border:4px solid #fff;border-radius:99px;background:var(--beere);color:#fff;padding:12px 26px;font-size:19px;box-shadow:0 5px 0 #0004;white-space:nowrap}#aktion::after{content:"E";margin-left:12px;background:#fff;color:var(--tinte);border-radius:7px;padding:1px 9px;font-size:15px}
+#stick{position:absolute;left:24px;bottom:120px;width:120px;height:120px;border-radius:50%;background:#fff6;border:3px solid #fffb;touch-action:none}#stick i{position:absolute;left:34px;top:34px;width:46px;height:46px;border-radius:50%;background:#fff}
+.drinnen #haeuser,.drinnen #laeufer{display:none}.laeuft .marke.platz{display:none}
+.marke.ruf{background:var(--senf);font-size:25px;animation:puls 1s infinite alternate}@keyframes puls{to{box-shadow:0 0 0 12px #f5b82e55}}
+.blase3d{max-width:270px;white-space:normal;width:max-content}
+@media(pointer:coarse){#aktion::after{display:none}}@media(max-width:700px){#aktion{font-size:16px;bottom:104px}#stick{bottom:190px}}
+#bauknopf{position:absolute;right:16px;top:138px;border:3px solid #fff;border-radius:99px;background:var(--senf);color:var(--tinte);padding:8px 18px;box-shadow:0 4px 0 #0003}
+#bauleiste{position:fixed;left:12px;right:12px;bottom:12px;z-index:8;background:var(--stoff);border-radius:24px;padding:12px 16px;box-shadow:0 6px 0 #0003}.warenreihe{display:flex;gap:9px;overflow-x:auto;padding:10px 2px 4px}.warenreihe .ding{flex:0 0 108px;font-size:14px}.ding.an{border-color:var(--beere);background:#fdeae4}
+.baut #leiste,.baut #modus,.baut #bauknopf,.laeuft #bauknopf{display:none}.eng{gap:7px}.eng .knopf{padding:8px 13px;font-size:15px}
+.baukarte .editor{grid-template-columns:minmax(0,1.35fr) minmax(290px,1fr)}.baubild{display:flex;flex-direction:column;min-height:0}.baubild canvas{flex:1;min-height:0;width:100%;border-radius:20px;background:linear-gradient(#bfe8f7,#e9f6d8);cursor:pointer}.baubild p{margin:8px 0 0;text-align:center;font-size:14px}
+@media(max-width:700px){.baukarte .editor{grid-template-columns:1fr;grid-template-rows:44% 1fr}#bauknopf{top:130px}}
+.eigenbild{width:50px;height:50px;object-fit:contain;image-rendering:pixelated;border-radius:8px;display:block;margin:0 auto}
+.breit .ws{grid-template-columns:minmax(0,1.15fr) minmax(290px,1fr)}.ws>div:first-child{display:flex;flex-direction:column;gap:9px;min-height:0}#malfeld{flex:1;min-height:0;max-width:100%;aspect-ratio:1;align-self:center;border-radius:14px;box-shadow:0 0 0 3px var(--naht);cursor:crosshair}#ws3d{width:100%;height:210px;object-fit:contain;border-radius:18px;background:linear-gradient(#bfe8f7,#e9f6d8);margin-bottom:12px;display:block}
+@media(max-width:700px){.breit .ws{grid-template-columns:1fr;grid-template-rows:56% 1fr}.ws .knopf{padding:6px 8px;font-size:14px}#ws3d{height:140px}}
+/* ---------- Aufteilung des Bildschirms ----------
+   links oben #links (Führung, Ziel, Aufträge, Meldungen untereinander) · rechts oben Taler, #modus, #ansicht/#bauknopf, #minikarte
+   unten Mitte #leiste, darüber #aktion · unten links #stick/#adminknopf · unten rechts #springen/#padhilfe. Nichts davon überlappt. */
+small{font-size:14px}
+#kopf{z-index:6}
+#links{position:fixed;left:16px;top:78px;width:min(310px,calc(100vw - 230px));max-height:calc(100vh - 220px);z-index:6;display:grid;gap:12px;align-content:start;justify-items:start;pointer-events:none}
+#links>#meldungen,#links>#ziel,#links>#lbHud{position:static!important;width:100%;max-width:none;transform:none;margin:0}
+#links>#ziel,#links>#lbHud>*,#links>#fuehrung{pointer-events:auto}#links>#meldungen:empty{display:none}
+#meldungen div{overflow-wrap:anywhere;padding:7px 13px;font-size:15px;line-height:1.3;justify-self:start;box-shadow:0 0 0 3px var(--stoff),0 5px 0 3px #00000026;border-radius:15px}#meldungen .wichtig{border-color:var(--senf);background:#fff6dd;box-shadow:0 0 0 3px #fff6dd,0 5px 0 3px #00000026}
+.av-an #links{top:150px}
+#leiste{gap:12px}#leiste button{width:76px;height:74px;padding:4px 2px;white-space:nowrap}#leiste i{font-size:30px}
+/* Meldungen bei offenem Fenster: in der Kopfzeile neben dem Titel */
+#links.imband{z-index:30;left:var(--mx);top:var(--my);width:var(--mw);height:var(--mh);max-height:none;align-content:center;justify-items:end;gap:0;overflow:hidden}#links.imband>:not(#meldungen){display:none!important}#links.imband>#meldungen{gap:0;justify-items:end}#links.imband>#meldungen div{justify-self:end;padding:4px 12px;font-size:14px;line-height:1.25;border:0;box-shadow:none;animation:none;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#links.imband>#meldungen div:not(:last-child){display:none}
+body:has(#buehne:not([hidden])) #links{display:none}
+/* Fenster */
+.karte{max-height:calc(100dvh - 40px)}.karte.ruhig{animation:none}.karte .band{flex:none}.band h2{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.band button{flex:none;width:46px;height:46px;font-weight:800;transition:transform .12s}.band [data-tu=zu]{margin-left:auto}.band .zurueck{font-size:32px;line-height:1;padding:0 3px 6px 0;margin-left:-10px}.band button:active{transform:scale(.88)}
+.nochmehr{margin-top:14px}.nochmehr>summary{display:inline-block;list-style:none;cursor:pointer}.nochmehr>summary::-webkit-details-marker{display:none}.nochmehr>summary::after{content:" ▾"}.nochmehr[open]>summary::after{content:" ▴"}.nochmehr>.reihe{margin-top:14px}
+.willkommen img{display:block;margin:0 auto -6px;width:190px;height:150px;object-fit:contain}.efohne{font-weight:600;font-size:15px}.efohne input{width:20px;height:20px;vertical-align:-4px;accent-color:var(--beere)}
+/* Jeder Knopf antwortet auf den Druck */
+.knopf,.ding,#leiste button,#steuer button,#ziel,.reiter button{transition:transform .1s,background-color .15s,border-color .15s,filter .15s}.ding:active:not(:disabled),#leiste button:active,.reiter button:active{transform:scale(.94)}#modus:active,#ansicht:active,#bauknopf:active,#springen:active,#minikarte:active,#ziel:active{transform:scale(.95)}#aktion:active{transform:translateX(-50%) scale(.95)}@media(hover:hover){.knopf:hover:not(:disabled){filter:brightness(1.07)}}@media(hover:none){#leiste button:hover,.ding:hover:not(:disabled){transform:none}}
+.stups{animation:stups 1.1s ease-in-out infinite!important;outline:5px solid #ffb52e;outline-offset:3px}@keyframes stups{50%{outline-offset:9px;outline-color:#ffb52e88}}
+#aktion{max-width:min(560px,calc(100vw - 24px));overflow:hidden;text-overflow:ellipsis;bottom:112px}
+/* Handy und niedrige Bildschirme: runde Knöpfe ohne Schrift, schmale Spalten */
+@media(max-width:700px),(max-height:560px){
+#kopf{left:10px;right:10px;top:8px}#kopf>*{padding:3px 11px;font-size:16px!important;box-shadow:0 0 0 3px var(--stoff),0 4px 0 3px #0000002b}
+#modus,body:not(.tr_an):not(.av-an) #steuer>#ansicht,#steuer>#bauknopf{top:58px;right:12px;width:46px;height:46px;padding:0 0 0 9px;overflow:hidden;white-space:nowrap;text-align:left;word-spacing:60px;font:normal 18px/1 "Segoe UI Emoji",sans-serif}body:not(.tr_an):not(.av-an) #steuer>#ansicht,#steuer>#bauknopf{right:66px}
+body:not(.tr_an):not(.av-an) #steuer>#minikarte{top:114px;right:12px}
+#links{left:10px;top:60px;width:min(300px,calc(100vw - 144px));gap:9px}#meldungen div{font-size:14px;padding:5px 10px}
+#leiste .l_werkstatt{display:none}.flicken{box-shadow:0 0 0 3px var(--stoff),0 4px 0 3px #0000002b}#meldungen{gap:9px}
+}
+@media(max-width:700px){#leiste{left:8px;right:8px;bottom:10px;transform:none;gap:9px}#leiste button{flex:1 1 0;width:auto;min-width:0;height:60px;padding:2px 0;font-size:14px;letter-spacing:-.02em;border-radius:14px}#leiste i{font-size:25px}#leiste .zahl{right:-4px;top:-9px}#links{max-height:calc(100vh - 340px)}#aktion{bottom:88px;padding:10px 18px;border-width:3px}#stick{left:16px;bottom:150px}#steuer>#springen{right:12px;bottom:150px}.laeuft .av-pfeil{top:auto!important;bottom:280px!important}#adminknopf{bottom:282px}.band h2{font-size:20px}}
+@media(max-height:560px) and (min-width:701px){#leiste{bottom:9px;gap:9px}#leiste button{width:62px;height:54px;padding:1px 0;border-radius:14px}#leiste i{font-size:21px}#links{max-height:calc(100vh - 210px)}#aktion{bottom:76px;padding:7px 20px;font-size:17px;border-width:3px}#stick{left:14px;bottom:14px}#steuer>#springen{right:14px;bottom:14px;padding:14px 16px}#adminknopf{bottom:142px}.karte{max-height:calc(100dvh - 12px)}#blatt{padding:6px}.karte .band{padding:2px 6px 2px 16px}.inhalt{padding:12px 16px}}
+@media(pointer:coarse) and (min-width:701px) and (min-height:561px){#adminknopf{bottom:254px}}
+@media(max-width:700px){#links.imband{justify-items:center}#links.imband>#meldungen{justify-items:center}#links.imband>#meldungen div{justify-self:center;border:2px solid var(--naht);box-shadow:0 4px 12px #0005}}
+@media(max-width:380px){#links{width:calc(100vw - 140px)}}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important}.stups{outline-offset:5px}}
+@media(max-width:700px){.laeuft:not(.baut):not(.av-an) #links>#ziel:not([hidden]){display:flex}} /* laufbahn.js blendete das Ziel am Handy beim Laufen aus */
